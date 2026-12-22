@@ -68,6 +68,7 @@ body {
 
 @media (min-width: 768px) {
   .md\:flex { display: flex; }
+  .md\:inline-block { display: inline-block; }
   .md\:flex-row { flex-direction: row; }
   .md\:items-end { align-items: flex-end; }
   .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -301,6 +302,60 @@ a { text-decoration: none; color: inherit; cursor: pointer; }
 .form-input:focus {
   border-color: rgba(245, 158, 11, 0.6);
   background-color: #09090b;
+}
+
+.mobile-menu {
+  display: none;
+  position: relative;
+}
+
+.mobile-menu__toggle {
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  list-style: none;
+  padding: 0.5rem;
+  text-transform: uppercase;
+}
+
+.mobile-menu__toggle::-webkit-details-marker { display: none; }
+.mobile-menu__toggle::after { content: "+"; margin-left: 0.5rem; }
+.mobile-menu[open] .mobile-menu__toggle::after { content: "-"; }
+
+.mobile-menu__panel {
+  background-color: #09090b;
+  border: 1px solid #27272a;
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.5rem;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.75rem);
+  width: min(18rem, calc(100vw - 3rem));
+  z-index: 40;
+}
+
+.mobile-menu__panel a {
+  color: #d4d4d8;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 0.75rem;
+  text-transform: uppercase;
+}
+
+.mobile-menu__panel a:hover,
+.mobile-menu__panel a:focus-visible,
+.mobile-menu__toggle:focus-visible {
+  color: #f59e0b;
+  outline: 2px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+@media (max-width: 767px) {
+  .mobile-menu { display: block; }
 }
 
 /* Accessibility: respect reduced-motion preferences */

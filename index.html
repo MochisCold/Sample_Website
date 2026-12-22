@@ -29,7 +29,7 @@
     <div class="fixed inset-0 pointer-events-none vinyl-grain z-50"></div>
 
     <!-- Navigation Bar -->
-    <nav class="fixed top-0 left-0 w-full z-40 bg-black/80 backdrop-blur-md border-b border-zinc-800 px-6 py-4">
+    <nav class="fixed top-0 left-0 w-full z-50 bg-black/80 backdrop-blur-md border-b border-zinc-800 px-6 py-4">
         <div class="max-w-7xl mx-auto flex justify-between items-center">
             <a href="#" class="heading-rock text-xl text-white tracking-widest hover:text-amber-500 transition-colors">LED ZEPPELIN</a>
             <div class="hidden md:flex space-x-8 text-sm uppercase tracking-wider font-semibold">
@@ -37,7 +37,16 @@
                 <a href="#team" class="hover:text-amber-500 transition-colors">The Band</a>
                 <a href="#contact" class="hover:text-amber-500 transition-colors">Backstage Pass</a>
             </div>
-            <a href="#contact" class="hidden sm:inline-block bg-amber-500 text-black px-5 py-2 font-bold uppercase text-xs tracking-wider hover:bg-white transition-all transform hover:-translate-y-0.5">Book The Band</a>
+            <details class="mobile-menu">
+                <summary class="mobile-menu__toggle">Menu</summary>
+                <div class="mobile-menu__panel">
+                    <a href="#projects">Tracklist</a>
+                    <a href="#team">The Band</a>
+                    <a href="#contact">Backstage Pass</a>
+                    <a href="#contact">Book The Band</a>
+                </div>
+            </details>
+            <a href="#contact" class="hidden md:inline-block bg-amber-500 text-black px-5 py-2 font-bold uppercase text-xs tracking-wider hover:bg-white transition-all transform hover:-translate-y-0.5">Book The Band</a>
         </div>
     </nav>
 
