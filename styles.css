@@ -54,34 +54,7 @@ body {
 .grid { display: grid; }
 .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
 
-/* Responsive Media Breakdown Rules */
-@media (min-width: 640px) {
-  .sm\:flex-row { flex-direction: row; }
-  .sm\:inline-block { display: inline-block; }
-  .sm\:w-auto { width: auto; }
-  .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .sm\:text-lg { font-size: 1.125rem; }
-  .sm\:text-6xl { font-size: 3.75rem; }
-  .sm\:col-span-2 { grid-column: span 2 / span 2; }
-  .sm\:flex-row-reverse { flex-direction: row-reverse; }
-}
-
-@media (min-width: 768px) {
-  .md\:flex { display: flex; }
-  .md\:inline-block { display: inline-block; }
-  .md\:flex-row { flex-direction: row; }
-  .md\:items-end { align-items: flex-end; }
-  .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .md\:mt-0 { margin-top: 0; }
-  .md\:text-5xl { font-size: 3rem; }
-  .md\:text-8xl { font-size: 6rem; }
-}
-
-@media (min-width: 1024px) {
-  .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-
-/* Display helpers (kept outside media queries so they behave predictably) */
+/* Display helpers */
 .hidden { display: none; }
 .block { display: block; }
 .inline-flex { display: inline-flex; }
@@ -109,7 +82,7 @@ body {
 .p-8 { padding: 2rem; }
 .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
 .py-24 { padding-top: 6rem; padding-bottom: 6rem; }
-.pt-16 { padding-top: 4rem; }
+.pt-16 { padding-top: 6rem; padding-bottom: 2rem; } /* clears the fixed nav */
 .mb-1 { margin-bottom: 0.25rem; }
 .mb-2 { margin-bottom: 0.5rem; }
 .mb-8 { margin-bottom: 2rem; }
@@ -356,6 +329,34 @@ a { text-decoration: none; color: inherit; cursor: pointer; }
 
 @media (max-width: 767px) {
   .mobile-menu { display: block; }
+}
+
+/* Responsive rules: keep these after the base utilities, or the base
+   utilities (same specificity) override them at every screen size. */
+@media (min-width: 640px) {
+  .sm\:flex-row { flex-direction: row; }
+  .sm\:inline-block { display: inline-block; }
+  .sm\:w-auto { width: auto; }
+  .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sm\:text-lg { font-size: 1.125rem; }
+  .sm\:text-6xl { font-size: 3.75rem; }
+  .sm\:col-span-2 { grid-column: span 2 / span 2; }
+  .sm\:flex-row-reverse { flex-direction: row-reverse; }
+}
+
+@media (min-width: 768px) {
+  .md\:flex { display: flex; }
+  .md\:inline-block { display: inline-block; }
+  .md\:flex-row { flex-direction: row; }
+  .md\:items-end { align-items: flex-end; }
+  .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .md\:mt-0 { margin-top: 0; }
+  .md\:text-5xl { font-size: 3rem; }
+  .md\:text-8xl { font-size: 4.5rem; }
+}
+
+@media (min-width: 1024px) {
+  .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 /* Accessibility: respect reduced-motion preferences */
